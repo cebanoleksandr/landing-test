@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Tracking Штатив</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 30%, #ffffff 100%);
+        }
+        .timer-gradient {
+            background: linear-gradient(90deg, #7dd3fc 0%, #0ea5e9 100%);
+        }
+        .btn-primary {
+            @apply bg-red-600 text-white font-bold py-4 px-6 rounded-lg text-xl shadow-lg hover:bg-red-700 transition-all duration-300 transform hover:scale-105 animate-pulse;
+        }
+        .btn-secondary {
+            @apply bg-gray-600 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-gray-700 transition-all duration-300;
+        }
+        .btn-upsell {
+             @apply bg-green-600 text-white font-bold py-4 px-6 rounded-lg text-xl shadow-lg hover:bg-green-700 transition-all duration-300 transform hover:scale-105;
+        }
+        .feature-list li {
+            @apply flex items-center mb-2 text-gray-700;
+        }
+        .feature-list li::before {
+            content: '✅';
+            @apply mr-2;
+        }
+        .faq-item {
+            @apply bg-white p-4 rounded-lg shadow mb-3;
+        }
+        .review-card {
+            @apply bg-white p-6 rounded-lg shadow-md border border-gray-100;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ====================================================== -->
+    <!-- ============   ОСНОВНАЯ СТРАНИЦА   ================== -->
+    <!-- ====================================================== -->
+    <main id="main-page" class="w-full">
+        <div class="max-w-6xl mx-auto p-4">
+            
+            <!-- Блок 1: Hero и Форма Заказа -->
+            <section id="hero" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center my-8">
+                <!-- Левая колонка: Изображение и Преимущества -->
+                <div class="space-y-6">
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800">Smart Tracking Штатив</h1>
+                    <img src="images/img1.jpg" alt="Smart Tracking Штатив" class="w-full rounded-lg shadow-xl">
+                    <ul class="feature-list text-lg">
+                        <li>Распознавание лица</li>
+                        <li>Управление жестами</li>
+                        <li>Пульт дистанционного управления</li>
+                        <li>Вращение на 360°</li>
+                        <li>Совместим с iPhone и Android</li>
+                    </ul>
+                </div>
+
+                <!-- Правая колонка: Форма Заказа -->
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-2xl space-y-5" id="order-form-section">
+                    <h2 class="text-2xl font-bold text-center text-gray-800">Закажите сейчас со скидкой!</h2>
+                    
+                    <!-- Таймер -->
+                    <div class="timer-gradient text-white text-center p-4 rounded-lg shadow-inner">
+                        <h3 class="text-lg font-semibold">До конца акции осталось:</h3>
+                        <div id="timer" class="text-4xl font-bold tracking-widest">
+                            <span id="hours">01</span>:<span id="minutes">34</span>:<span id="seconds">59</span>
+                        </div>
+                    </div>
+
+                    <!-- Цена -->
+                    <div class="text-center">
+                        <span class="text-2xl text-gray-500 line-through">150 лари</span>
+                        <span class="text-5xl font-extrabold text-red-600 ml-2">75 лари</span>
+                    </div>
+
+                    <!-- Форма -->
+                    <form id="main-order-form" class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700">Ваше имя</label>
+                            <input type="text" id="name" name="name" placeholder="Например, Георгий" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700">Ваш телефон</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Например, 555 123 456" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        
+                        <!-- Скрытое поле для CRM ID -->
+                        <input type="hidden" name="product_id" value="197">
+                        
+                        <button type="submit" class="btn-primary w-full">
+                            Заказать сейчас
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Блок 2: Видеообзор -->
+            <section class="my-16 text-center">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Видеообзор штатива</h2>
+                <div class="aspect-w-16 aspect-h-9 max-w-4xl mx-auto bg-gray-300 rounded-lg shadow-xl overflow-hidden">
+                    <video src="videos/video1.mp4" autoplay muted controls class="w-full h-full object-cover">
+                      Ваш браузер не поддерживает видео.
+                    </video>
+                </div>
+                <p class="max-w-3xl mx-auto mt-6 text-lg text-gray-700">
+                    Посмотри, как Smart Tracking штатив следует за каждым твоим движением — идеален для Reels, TikTok и онлайн-уроков.
+                </p>
+            </section>
+
+            <!-- Блок 3: Управление жестами -->
+            <section class="my-16 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <img src="images/img2.jpg" alt="Управление жестами" class="w-full rounded-lg shadow-xl">
+                <div class="space-y-4">
+                    <h2 class="text-3xl font-bold text-gray-800">Управляй камерой жестами — просто покажи знак!</h2>
+                    <p class="text-lg text-gray-700">
+                        👌 Жест «ОК» — включить автофокус<br>
+                        ✋ Жест «Ладонь» — остановить трекинг<br>
+                        👍 Жест «Палец вверх» — отключить управление жестами<br>
+                        ✌️ Жест «Победа» — выбрать новый объект для слежения
+                    </p>
+                    <p class="text-md text-gray-600">Работает с расстояния 0.5–1.5 м.</p>
+                </div>
+            </section>
+
+            <!-- Блок 4: Преимущества -->
+            <section class="my-16 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4 md:order-last">
+                    <img src="images/img3.jpg" alt="Преимущества" class="w-full rounded-lg shadow-xl">
+                </div>
+                <div class="space-y-4">
+                    <h2 class="text-3xl font-bold text-gray-800">Почему выбирают наш штатив</h2>
+                    <ul class="space-y-2 text-lg text-gray-700">
+                        <li>⚡ Быстрое и плавное слежение</li>
+                        <li>🤖 Распознавание лиц с искусственным интеллектом</li>
+                        <li>🔋 Аккумулятор 1200 mAh — до 4 часов работы</li>
+                        <li>📱 Не требует приложений</li>
+                        <li>🧠 Простое управление</li>
+                        <li>🎮 Пульт в комплекте</li>
+                        <li>💪 Прочный ABS-пластик</li>
+                    </ul>
+                    <p class="text-md text-gray-800 font-medium">Наш штатив не теряет объект даже при активных движениях — идеален для блогов и контента.</p>
+                </div>
+            </section>
+
+            <!-- Блок 5: Положение камеры -->
+            <section class="my-16 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <img src="images/img4.jpg" alt="Положение камеры" class="w-full rounded-lg shadow-xl">
+                <div class="space-y-4">
+                    <h2 class="text-3xl font-bold text-gray-800">Подстраивается под тебя</h2>
+                    <p class="text-lg text-gray-700">Снимай стоя или сидя — вертикальный угол можно регулировать вручную.</p>
+                    <p class="text-lg text-gray-700">Идеален для Zoom, съёмок танцев, тренировок и прямых эфиров.</p>
+                </div>
+            </section>
+
+            <!-- Блок 6: Компактность и автономность -->
+            <section class="my-16 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4 md:order-last">
+                    <img src="images/img5.jpg" alt="Компактность" class="w-full rounded-lg shadow-xl">
+                </div>
+                <div class="space-y-4">
+                    <h2 class="text-3xl font-bold text-gray-800">Работает долго, помещается в сумку</h2>
+                    <ul class="list-disc list-inside text-lg text-gray-700 space-y-1">
+                        <li>Активное время работы — до 3,5 часов</li>
+                        <li>В режиме ожидания — до 8 часов</li>
+                        <li>Зарядка через Type-C</li>
+                        <li>Высота — всего 19,5 см, удобно брать в дорогу</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Блок 7: Регулировка наклона -->
+            <section class="my-16 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <img src="images/img6.jpg" alt="Регулировка наклона" class="w-full rounded-lg shadow-xl">
+                <div class="space-y-4">
+                    <h2 class="text-3xl font-bold text-gray-800">Снимай под любым углом</h2>
+                    <ul class="list-disc list-inside text-lg text-gray-700 space-y-1">
+                        <li>Поворот на 360°</li>
+                        <li>Наклон до 90°</li>
+                        <li>Подходит для смартфонов до 11 см шириной</li>
+                        <li>Пульт Bluetooth для дистанционного управления</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Блок 8: Для кого подходит -->
+            <section class="my-16 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4 md:order-last">
+                    <img src="images/img7.jpg" alt="Для кого подходит" class="w-full rounded-lg shadow-xl">
+                </div>
+                <div class="space-y-4">
+                    <h2 class="text-3xl font-bold text-gray-800">Идеально подойдёт для</h2>
+                    <ul class="list-disc list-inside text-lg text-gray-700 space-y-1">
+                        <li>🎥 Блогов и TikTok</li>
+                        <li>🎮 Стримов и прямых эфиров</li>
+                        <li>🧑‍🏫 Онлайн-уроков и презентаций</li>
+                        <li>👨‍👩‍👧 Семейных видео</li>
+                        <li>🎉 Праздников и путешествий</li>
+                        <li>🎁 Прекрасный подарок для любого человека!</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Блок 9: Установка на штатив -->
+            <section class="my-16 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <img src="images/img8.jpg" alt="Универсальное крепление" class="w-full rounded-lg shadow-xl">
+                <div class="space-y-4">
+                    <h2 class="text-3xl font-bold text-gray-800">Универсальное крепление</h2>
+                    <ul class="list-disc list-inside text-lg text-gray-700 space-y-1">
+                        <li>Поддержка стандартной резьбы 1/4 дюйма</li>
+                        <li>Можно крепить к штативу, лампе, камере и другим устройствам</li>
+                        <li>Подходит для профессиональной и домашней съёмки</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Блок 10: Внешний вид и комплектация -->
+            <section class="my-16 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4 md:order-last">
+                     <img src="images/img9.png" alt="Комплектация" class="w-full rounded-lg shadow-xl">
+                </div>
+                <div class="space-y-4">
+                    <h2 class="text-3xl font-bold text-gray-800">Всё, что нужно — в одном комплекте</h2>
+                    <p class="text-lg font-semibold text-gray-800">Комплектация:</p>
+                    <ul class="list-disc list-inside text-lg text-gray-700 space-y-1">
+                        <li>Штатив с автотрекингом</li>
+                        <li>Держатель для телефона</li>
+                        <li>Bluetooth-пульт</li>
+                        <li>Кабель Type-C</li>
+                        <li>Инструкция на русском</li>
+                    </ul>
+                    <p class="text-md text-gray-800 font-medium">Устройство готово к использованию сразу после распаковки!</p>
+                </div>
+            </section>
+
+            <!-- Блок 11: Вопрос / Ответ (FAQ) -->
+            <section class="my-16 max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Часто задаваемые вопросы</h2>
+                <div class="space-y-4">
+                    <div class="faq-item">
+                        <p class="text-lg font-semibold text-gray-800">❓ Работает ли штатив с iPhone?</p>
+                        <p class="text-gray-700 mt-1">✅ Да, полностью совместим с iOS и Android.</p>
+                    </div>
+                    <div class="faq-item">
+                        <p class="text-lg font-semibold text-gray-800">❓ Можно ли использовать без приложения?</p>
+                        <p class="text-gray-700 mt-1">✅ Да, не нужно скачивать ничего — управление полностью автономное.</p>
+                    </div>
+                    <div class="faq-item">
+                        <p class="text-lg font-semibold text-gray-800">❓ Подходит ли для съёмки на улице?</p>
+                        <p class="text-gray-700 mt-1">✅ Да, лёгкий и устойчивый, можно брать с собой в путешествия или на природу.</p>
+                    </div>
+                    <div class="faq-item">
+                        <p class="text-lg font-semibold text-gray-800">❓ Как заряжать устройство?</p>
+                        <p class="text-gray-700 mt-1">✅ Через кабель Type-C, который входит в комплект.</p>
+                    </div>
+                    <div class="faq-item">
+                        <p class="text-lg font-semibold text-gray-800">❓ Есть ли гарантия?</p>
+                        <p class="text-gray-700 mt-1">✅ Да, 6 месяцев официальной гарантии.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Блок 12: Отзывы покупателей -->
+            <section class="my-16">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Отзывы покупателей (Грузия)</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Отзыв 1 -->
+                    <div class="review-card">
+                        <div class="flex items-center mb-3">
+                            <span class="text-2xl">⭐⭐⭐⭐⭐</span>
+                            <span class="ml-auto font-bold text-gray-800">ნინო (Nino)</span>
+                        </div>
+                        <p class="text-gray-700 mb-4">"შესანიშნავი მოწყობილობა! ვიყიდე ბლოგისთვის და მართლა საოცრად მუშაობს. არ კარგავს ფოკუსს, მოძრაობისასაც კი მყვება."</p>
+                        <img src="images/review1.jpg" alt="Отзыв от Нино" class="w-full rounded-lg shadow-sm mb-4">
+                        <div class="bg-gray-100 p-3 rounded-md">
+                            <p class="font-semibold text-gray-800">Ответ продавца:</p>
+                            <p class="text-gray-700">"მადლობა ნინო! სასიამოვნოა, რომ მოწყობილობა დაგეხმარათ თქვენს ბლოგში. 🌟"</p>
+                        </div>
+                    </div>
+                    <!-- Отзыв 2 -->
+                    <div class="review-card">
+                        <div class="flex items-center mb-3">
+                            <span class="text-2xl">⭐⭐⭐⭐⭐</span>
+                            <span class="ml-auto font-bold text-gray-800">გიორგი (Giorgi)</span>
+                        </div>
+                        <p class="text-gray-700 mb-4">"ძალიან გამიმართლა ამ შტატივით! ვიდეოს ჩაწერისას ხელებს საერთოდ აღარ ვიყენებ. ბატარეაც დიდხანს ძლებს."</p>
+                        <img src="images/review2.jpg" alt="Отзыв от Гиорги" class="w-full rounded-lg shadow-sm mb-4">
+                        <div class="bg-gray-100 p-3 rounded-md">
+                            <p class="font-semibold text-gray-800">Ответ продавца:</p>
+                            <p class="text-gray-700">"გიორგი, მიხარია, რომ კმაყოფილი ხართ! მადლობა ნდობისთვის 🙌"</p>
+                        </div>
+                    </div>
+                    <!-- Отзыв 3 -->
+                    <div class="review-card">
+                        <div class="flex items-center mb-3">
+                            <span class="text-2xl">⭐⭐⭐⭐⭐</span>
+                            <span class="ml-auto font-bold text-gray-800">თათა (Tata)</span>
+                        </div>
+                        <p class="text-gray-700 mb-4">"შესანიშნავი საჩუქარია! დავუკვეთე ძმისშვილისთვის და ისე მოეწონა, ყოველდღე იყენებს."</p>
+                        <img src="images/review3.jpg" alt="Отзыв от Тата" class="w-full rounded-lg shadow-sm mb-4">
+                        <div class="bg-gray-100 p-3 rounded-md">
+                            <p class="font-semibold text-gray-800">Ответ продавца:</p>
+                            <p class="text-gray-700">"თათა, დიდი მადლობა გამოხმაურებისთვის! გისურვებთ სასიამოვნო გამოყენებას 🎁"</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Повторная форма внизу -->
+             <section class="my-16 text-center">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Не упустите скидку!</h2>
+                <p class="text-xl text-gray-700 mb-8">Закажите Smart Tracking Штатив всего за <span class="text-red-600 font-bold">75 лари</span></p>
+                <button id="scroll-to-form-btn" class="btn-primary">
+                    Оформить заказ
+                </button>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ====================================================== -->
+    <!-- ============   СТРАНИЦА АПСЕЛЛА (КРОСС) ============= -->
+    <!-- ====================================================== -->
+    <div id="upsell-page" class="hidden min-h-screen bg-gray-100 flex items-center justify-center p-8">
+        <div class="max-w-2xl w-full bg-white rounded-2xl shadow-2xl p-8 md:p-12 text-center space-y-6">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-blue-600">Подождите! Ваш заказ почти готов!</h1>
+            <p class="text-xl text-gray-700">Мы рекомендуем добавить к вашему штативу профессиональное освещение.</p>
+            
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-800">💡 Дополнительное освещение для идеальной съёмки</h2>
+            
+            <img src="images/img9.png" alt="LED лампы" class="w-full rounded-lg shadow-lg mx-auto">
+            
+            <p class="text-lg text-gray-700">Две LED-лампы — белая и RGB — создают студийный свет где угодно!</p>
+            
+            <ul class="text-left space-y-2 text-lg text-gray-700 feature-list max-w-md mx-auto">
+                <li>Белая лампа — для чётких, ярких кадров</li>
+                <li>RGB-лампа — добавит стиль и атмосферу</li>
+                <li>Подключение через USB</li>
+                <li>Идеально подходит для блогов, съёмок, стримов и видеозвонков</li>
+            </ul>
+            <p class="text-lg text-gray-800 font-medium">Совместимы со штативом Smart Tracking — превращают любое видео в профессиональный контент!</p>
+
+            <!-- Цена Апселла -->
+            <div class="bg-yellow-100 border-l-4 border-yellow-500 p-6 rounded-lg">
+                <p class="text-xl font-semibold text-gray-800">Только сейчас! Скидка 60%</p>
+                <span class="text-2xl text-gray-500 line-through">37.50 лари</span>
+                <span class="text-5xl font-extrabold text-red-600 ml-2">15 лари</span>
+            </div>
+
+            <div class="space-y-4">
+                <button id="add-upsell" class="btn-upsell w-full">
+                    Да, добавить к моему заказу!
+                </button>
+                <button id="decline-upsell" class="text-gray-600 hover:text-gray-800 transition-all">
+                    Нет, спасибо, мне это не нужно
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- ============    СТРАНИЦА "СПАСИБО"   ================= -->
+    <!-- ====================================================== -->
+    <div id="thank-you-page" class="hidden min-h-screen bg-gray-100 flex items-center justify-center p-8">
+        <div class="max-w-2xl w-full bg-white rounded-2xl shadow-2xl p-8 md:p-12 text-center space-y-6">
+            <div class="text-6xl text-green-500">✅</div>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800">Спасибо за ваш заказ!</h1>
+            <p class="text-xl text-gray-700">Наш менеджер скоро свяжется с вами для подтверждения деталей.</p>
+            <p class="text-gray-600">Если у вас есть вопросы, вы всегда можете связаться с нами.</p>
+        </div>
+    </div>
+
+
+    <script>
+        // ---------------------------------------------
+        // --- ЛОГИКА ТАЙМЕРА --------------------------
+        // ---------------------------------------------
+        function startTimer(duration, displayHours, displayMinutes, displaySeconds) {
+            let timer = duration;
+            let hours, minutes, seconds;
+
+            setInterval(function () {
+                hours = parseInt(timer / 3600, 10);
+                minutes = parseInt((timer % 3600) / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                hours = hours < 10 ? "0" + hours : hours;
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                displayHours.textContent = hours;
+                displayMinutes.textContent = minutes;
+                displaySeconds.textContent = seconds;
+
+                if (--timer < 0) {
+                    timer = duration; // Перезапуск таймера (или можно установить в 00)
+                }
+            }, 1000);
+        }
+
+        window.onload = function () {
+            // Устанавливаем таймер, например, на 1 час 35 минут
+            const oneHourThirtyFiveMinutes = 60 * 95; 
+            const displayHours = document.getElementById("hours");
+            const displayMinutes = document.getElementById("minutes");
+            const displaySeconds = document.getElementById("seconds");
+            
+            if (displayHours && displayMinutes && displaySeconds) {
+                 startTimer(oneHourThirtyFiveMinutes, displayHours, displayMinutes, displaySeconds);
+            }
+
+            // ---------------------------------------------
+            // --- ЛОГИКА ФОРМ -----------------------------
+            // ---------------------------------------------
+            const mainPage = document.getElementById('main-page');
+            const upsellPage = document.getElementById('upsell-page');
+            const thankYouPage = document.getElementById('thank-you-page');
+            
+            const mainForm = document.getElementById('main-order-form');
+            const addUpsellBtn = document.getElementById('add-upsell');
+            const declineUpsellBtn = document.getElementById('decline-upsell');
+
+            // --- Обработка основной формы ---
+            if (mainForm) {
+                mainForm.addEventListener('submit', function (e) {
+                    e.preventDefault(); // Предотвращаем реальную отправку
+                    
+                    const name = document.getElementById('name').value;
+                    const phone = document.getElementById('phone').value;
+
+                    if (name.trim() === '' || phone.trim() === '') {
+                        alert('Пожалуйста, введите ваше имя и телефон.');
+                        return;
+                    }
+
+                    // Имитация отправки данных
+                    console.log('Основной заказ отправлен:', {
+                        name: name,
+                        phone: phone,
+                        product_id: '197'
+                    });
+
+                    // Переключаем страницы
+                    mainPage.classList.add('hidden');
+                    upsellPage.classList.remove('hidden');
+                    window.scrollTo(0, 0); // Прокрутка вверх
+                });
+            }
+
+            // --- Функция показа страницы "Спасибо" ---
+            function showThankYouPage() {
+                upsellPage.classList.add('hidden');
+                thankYouPage.classList.remove('hidden');
+                window.scrollTo(0, 0);
+            }
+
+            // --- Обработка кнопок апселла ---
+            if (addUpsellBtn) {
+                addUpsellBtn.addEventListener('click', function () {
+                    // Имитация отправки данных апселла
+                    console.log('Апселл ДОБАВЛЕН к заказу');
+                    showThankYouPage();
+                });
+            }
+            
+            if (declineUpsellBtn) {
+                declineUpsellBtn.addEventListener('click', function () {
+                    // Имитация отказа
+                    console.log('Апселл ОТКЛОНЕН');
+                    showThankYouPage();
+                });
+            }
+
+            // --- Кнопка прокрутки к форме ---
+            const scrollToFormBtn = document.getElementById('scroll-to-form-btn');
+            if(scrollToFormBtn) {
+                scrollToFormBtn.addEventListener('click', function() {
+                    document.getElementById('order-form-section').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            }
+        };
+    </script>
+
+</body>
+</html>
